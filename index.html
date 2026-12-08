@@ -12,17 +12,35 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Delícias da Cacá">
 <style>
-html,body{margin:0;height:100%;background:#faf5f4}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-.fb{position:fixed;left:0;right:0;bottom:0;text-align:center;font:13px system-ui,sans-serif;padding:6px;background:#faf5f4cc;z-index:-1}
-.fb a{color:#b0204a}
+html,body{margin:0;min-height:100%;background:#faf5f4;color:#2a1a1f;font:16px system-ui,sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+img{width:120px;height:120px;border-radius:24px;background:#fff}
+h1{margin:0;font-size:24px}
+p{margin:0;color:#7a6a6f;font-size:14px}
+a,button{font:600 16px system-ui,sans-serif;border-radius:10px;padding:12px 22px;border:1px solid #b0204a;text-decoration:none;cursor:pointer;min-width:220px;box-sizing:border-box}
+.pri{background:#b0204a;color:#fff}
+.sec{background:#fff;color:#b0204a}
+#inst{display:none}
 </style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbyH_K6NDIc2gKZQPndS1xNkTxGXmDrBeQunzFFS_k-SKmii5NG2xD4y1brGt9jJdjqf/exec" title="Delícias da Cacá" allow="clipboard-write"></iframe>
-<p class="fb">Se a tela não carregar, <a href="https://script.google.com/macros/s/AKfycbyH_K6NDIc2gKZQPndS1xNkTxGXmDrBeQunzFFS_k-SKmii5NG2xD4y1brGt9jJdjqf/exec">abra direto aqui</a>.</p>
+<main>
+<img src="icon-192.png" alt="Logotipo Delícias da Cacá">
+<h1>Delícias da Cacá</h1>
+<p>Contas e faturamento</p>
+<a class="pri" id="abrir" href="https://script.google.com/macros/s/AKfycbyH_K6NDIc2gKZQPndS1xNkTxGXmDrBeQunzFFS_k-SKmii5NG2xD4y1brGt9jJdjqf/exec">Abrir o app</a>
+<button class="sec" id="inst" type="button">Instalar no celular</button>
+<p id="dica">Dica: no menu ⋮ do Chrome, escolha "Instalar app".</p>
+</main>
 <script>
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+var URL_APP='https://script.google.com/macros/s/AKfycbyH_K6NDIc2gKZQPndS1xNkTxGXmDrBeQunzFFS_k-SKmii5NG2xD4y1brGt9jJdjqf/exec';
+// Ao tocar no ícone instalado, vai direto para o app.
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if(standalone){location.replace(URL_APP)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+var ev=null,b=document.getElementById('inst');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.style.display='inline-block';document.getElementById('dica').style.display='none'});
+b.addEventListener('click',function(){if(ev){ev.prompt();ev=null;b.style.display='none'}});
 </script>
 </body>
 </html>
